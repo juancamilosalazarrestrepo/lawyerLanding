@@ -1,0 +1,209 @@
+.hero {
+    position: relative;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 120px 24px 100px;
+    overflow: hidden;
+}
+
+.heroBg {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+}
+
+.heroBgImage {
+    position: absolute;
+    inset: 0;
+    background-image: url('/banner.jpg');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    z-index: 0;
+}
+
+.heroBgOverlay {
+    position: absolute;
+    inset: 0;
+    background:
+        linear-gradient(180deg, rgba(10, 10, 15, 0.75) 0%, rgba(10, 10, 15, 0.6) 40%, rgba(10, 10, 15, 0.85) 100%),
+        radial-gradient(ellipse at 20% 50%, rgba(201, 168, 76, 0.08) 0%, transparent 50%),
+        radial-gradient(ellipse at 80% 20%, rgba(201, 168, 76, 0.05) 0%, transparent 40%);
+    z-index: 1;
+}
+
+.heroGrid {
+    position: absolute;
+    inset: 0;
+    background-image:
+        linear-gradient(rgba(201, 168, 76, 0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(201, 168, 76, 0.03) 1px, transparent 1px);
+    background-size: 60px 60px;
+    z-index: 0;
+    mask-image: radial-gradient(ellipse at center, rgba(0, 0, 0, 0.3) 0%, transparent 70%);
+    -webkit-mask-image: radial-gradient(ellipse at center, rgba(0, 0, 0, 0.3) 0%, transparent 70%);
+}
+
+.heroContent {
+    position: relative;
+    z-index: 1;
+    max-width: 800px;
+    text-align: center;
+}
+
+.heroLabel {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 20px;
+    border-radius: 50px;
+    border: 1px solid var(--color-border);
+    background: rgba(201, 168, 76, 0.06);
+    font-size: 0.8rem;
+    font-weight: 600;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--color-gold);
+    margin-bottom: 28px;
+    animation: fadeInUp 0.7s ease forwards;
+}
+
+.heroTitle {
+    font-size: clamp(2.8rem, 6vw, 4.5rem);
+    font-weight: 700;
+    line-height: 1.1;
+    margin-bottom: 24px;
+    animation: fadeInUp 0.7s ease 0.15s forwards;
+    opacity: 0;
+}
+
+.heroTitleGold {
+    background: linear-gradient(135deg, var(--color-gold), var(--color-gold-light));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.heroDescription {
+    font-size: 1.15rem;
+    color: var(--color-text-secondary);
+    line-height: 1.8;
+    margin-bottom: 40px;
+    max-width: 600px;
+    margin-left: auto;
+    margin-right: auto;
+    animation: fadeInUp 0.7s ease 0.3s forwards;
+    opacity: 0;
+}
+
+.heroButtons {
+    display: flex;
+    gap: 16px;
+    justify-content: center;
+    flex-wrap: wrap;
+    animation: fadeInUp 0.7s ease 0.45s forwards;
+    opacity: 0;
+}
+
+.heroStats {
+    display: flex;
+    justify-content: center;
+    gap: 48px;
+    margin-top: 70px;
+    padding-top: 40px;
+    border-top: 1px solid var(--color-border-light);
+    animation: fadeInUp 0.7s ease 0.6s forwards;
+    opacity: 0;
+}
+
+.stat {
+    text-align: center;
+}
+
+.statNumber {
+    font-family: var(--font-heading);
+    font-size: 2.4rem;
+    font-weight: 700;
+    color: var(--color-gold);
+    line-height: 1;
+    margin-bottom: 6px;
+}
+
+.statLabel {
+    font-size: 0.82rem;
+    color: var(--color-text-muted);
+    letter-spacing: 0.5px;
+}
+
+/* Decorative elements */
+.heroDecorLeft {
+    position: absolute;
+    left: 5%;
+    top: 30%;
+    width: 200px;
+    height: 200px;
+    border: 1px solid rgba(201, 168, 76, 0.06);
+    border-radius: 50%;
+    z-index: 0;
+}
+
+.heroDecorRight {
+    position: absolute;
+    right: 8%;
+    bottom: 20%;
+    width: 300px;
+    height: 300px;
+    border: 1px solid rgba(201, 168, 76, 0.04);
+    border-radius: 50%;
+    z-index: 0;
+}
+
+.scrollIndicator {
+    position: absolute;
+    bottom: 30px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    color: var(--color-text-muted);
+    font-size: 0.72rem;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    animation: pulse 2s ease-in-out infinite;
+}
+
+.scrollLine {
+    width: 1px;
+    height: 30px;
+    background: linear-gradient(to bottom, var(--color-gold), transparent);
+}
+
+@media (max-width: 768px) {
+    .hero {
+        padding: 100px 20px 80px;
+    }
+
+    .heroStats {
+        gap: 24px;
+        flex-wrap: wrap;
+    }
+
+    .statNumber {
+        font-size: 1.8rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .heroStats {
+        gap: 16px;
+    }
+
+    .stat {
+        flex: 1;
+        min-width: 80px;
+    }
+}

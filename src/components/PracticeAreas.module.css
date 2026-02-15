@@ -1,0 +1,83 @@
+.practice {
+    position: relative;
+    overflow: hidden;
+}
+
+.practiceBg {
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse at 50% 0%, rgba(201, 168, 76, 0.05) 0%, transparent 40%);
+}
+
+.practiceGrid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+    position: relative;
+    z-index: 1;
+}
+
+.practiceCard {
+    padding: 36px 28px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    cursor: pointer;
+}
+
+.practiceIcon {
+    width: 56px;
+    height: 56px;
+    border-radius: 12px;
+    background: linear-gradient(135deg, rgba(201, 168, 76, 0.12), rgba(201, 168, 76, 0.04));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.6rem;
+    transition: all var(--transition-normal);
+}
+
+.practiceCard:hover .practiceIcon {
+    background: linear-gradient(135deg, var(--color-gold), var(--color-gold-dark));
+    transform: scale(1.1);
+}
+
+.practiceTitle {
+    font-family: var(--font-heading);
+    font-size: 1.25rem;
+    font-weight: 600;
+    color: var(--color-text-primary);
+}
+
+.practiceDesc {
+    font-size: 0.92rem;
+    color: var(--color-text-secondary);
+    line-height: 1.7;
+}
+
+.practiceLink {
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--color-gold);
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    transition: gap var(--transition-fast);
+    margin-top: auto;
+}
+
+.practiceCard:hover .practiceLink {
+    gap: 12px;
+}
+
+@media (max-width: 968px) {
+    .practiceGrid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 600px) {
+    .practiceGrid {
+        grid-template-columns: 1fr;
+    }
+}
